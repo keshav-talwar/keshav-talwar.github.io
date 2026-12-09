@@ -12,7 +12,7 @@
 - Verified with Playwright screenshots at 1366px (light + dark) and 390px (mobile): no horizontal scroll.
 - **LIVE** at https://keshav-talwar.github.io since 2026-11-22 14:51 IST (GitHub Pages, branch `main`, path `/`,
   HTTPS enforced). Pushing to `main` redeploys in about a minute.
-- Facts as of 2026-11-28: CGPA **8.65/10 (after Semester 2)**; DTUnator built **solo** at BrainWave 2.0;
+- Facts as of 2026-11-28: CGPA **8.65/10 (after Semester 2)**; DTUnator was a **team** entry at BrainWave 2.0 (Keshav: backend/RAG pipeline);
   SR DTU entry says **basic** computer-vision work only; Experience has a **Student Volunteer, HPC & AI
   Workshop (SAU · DTU · C-DAC), Oct 2026** entry plus a [10/2026] news item.
 
@@ -26,7 +26,7 @@
 | Username availability check via `gh api users/X -q .login` | 2026-11-22 | ❌ Reported free names as "taken" | A 404 prints JSON to stdout; check the exit code instead |
 | Waiting on the old `Keshav-cse.github.io` repo name | 2026-11-22 | ❌ Abandoned | Account renamed to `keshav-talwar`; folder + links updated |
 | Describing SR DTU work as "computer-vision detection and classification pipelines (OpenCV + DL inference)" | 2026-11-28 | ❌ Keshav: overstated | Keshav's CV skill is basic: say "basic computer-vision work (OpenCV preprocessing, pretrained detection models)" |
-| Showing BrainWave 2.0 without "solo", or as an SR DTU activity | 2026-11-28 | ❌ Keshav corrected it | It was a solo entry, unrelated to SR DTU |
+| Showing BrainWave 2.0 as "solo" or as an SR DTU activity | 2026-12-09 | ❌ Keshav corrected it | Team entry, unrelated to SR DTU; Keshav built the backend (RAG pipeline) |
 | CGPA 8.9 (Sem 1) | 2026-11-28 | ❌ stale | 8.65 after Sem 2; check PROFILE.md before quoting a CGPA |
 | Driving GitHub settings with Playwright | 2026-11-22 | ⚠️ Not used | Fresh browser isn't signed in; would need password/2FA. Claude in Chrome extension wasn't connected |
 
