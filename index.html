@@ -111,6 +111,10 @@
   .entry .links { margin-top: .4rem; font-size: .9rem; }
   .entry .links a + a { margin-left: .9rem; }
   .stack { margin-top: .45rem; }
+  .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: .9rem; }
+  .demos figure { margin: 0; }
+  .demos video { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 6px; background: #000; }
+  .demos figcaption { font-size: .85rem; margin-top: .4rem; color: var(--text-light); line-height: 1.45; }
 
   .skills { display: grid; grid-template-columns: 9.5rem 1fr; gap: .45rem 1rem; }
   .skills dt { font-weight: 600; }
@@ -238,7 +242,7 @@
         <li>Attack-success rate falls from <strong>0.40 to 0.24</strong> across five public jailbreak datasets, while benign over-refusal <em>drops</em> from 0.13 to 0.10.</li>
         <li>The protection is conditional: it fades as the retrieval threshold tightens, and a standing system-prompt warning influences the model but doesn't bind it under persona attacks.</li>
       </ul>
-      <div class="stack"><span class="tag">LLM safety</span><span class="tag">Llama-3.2-3B</span><span class="tag">Qwen2.5-3B</span><span class="tag">LLM-as-judge</span></div>
+      <div class="stack"><span class="tag">LLM safety</span><span class="tag">Llama-3.2-3B (defended)</span><span class="tag">Qwen2.5-3B (teacher, judge)</span><span class="tag">LLM-as-judge</span></div>
       <div class="links muted">Code and write-up available on request</div>
     </div>
 
@@ -254,7 +258,7 @@
       <div class="stack"><span class="tag">DistilBERT</span><span class="tag">vLLM</span><span class="tag">FAISS</span><span class="tag">Llama Guard</span></div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="gnss-demo">
       <div class="entry-title">GPS Spoofing Attacks &amp; LiDAR-Based Detection for Autonomous Drones</div>
       <div class="entry-meta">Simulation research · PX4 SITL + Gazebo · 2025–present · software only, no RF</div>
       <ul>
@@ -264,6 +268,20 @@
       </ul>
       <div class="stack"><span class="tag">PX4</span><span class="tag">ROS 2</span><span class="tag">Gazebo</span><span class="tag">SLAM</span><span class="tag">GNSS / SDR</span></div>
       <div class="links"><a href="https://github.com/keshav-talwar/px4-gz-custom-sim">Simulation worlds &amp; PX4 patches</a><span class="muted" style="margin-left:.9rem">Spoofing and detection code available on request</span></div>
+      <div class="demos">
+        <figure>
+          <video controls muted playsinline preload="none" poster="assets/gnss/gnss-hijack.jpg">
+            <source src="assets/gnss/gnss-hijack.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Demo 1: the hijack.</strong> Fake GPS steers a simulated PX4 drone towards a target picked on the map, while the flight controller still trusts its GPS. Clockwise from top left: Gazebo, the spoof console, the terminal, QGroundControl.</figcaption>
+        </figure>
+        <figure>
+          <video controls muted playsinline preload="none" poster="assets/gnss/gnss-silent.jpg">
+            <source src="assets/gnss/gnss-silent.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Demo 2: the silent attack.</strong> At a low drift speed the console reads “SILENT · deception”: the drone keeps flying normally while it is steered off course.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
