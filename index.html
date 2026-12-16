@@ -4,414 +4,581 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Keshav Talwar</title>
-<meta name="description" content="Keshav Talwar: undergraduate researcher at DTU working on LLM safety (jailbreak attacks and defenses), drone security and grounded RAG systems.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3c78'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EKT%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Keshav Talwar, CSE undergraduate at DTU. AI safety and cybersecurity: LLM safety (jailbreaks and cheap defenses), GPS spoofing of drones in simulation, and grounded RAG assistants.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23233a6b'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Georgia' font-weight='700'%3EKT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-  // apply saved theme before paint
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <style>
   :root {
-    --bg: #ffffff;
-    --text: #24292f;
-    --text-light: #626b75;
-    --link: #1e3c78;
-    --heading: #1e3c78;
-    --border: #dde3ec;
-    --tag-bg: #eef2f9;
-    --sidebar-bg: #f5f7fb;
-    --sidebar-w: 280px;
+    --bg: #ffffff; --text: #1c2330; --muted: #5b6473; --faint: #858d99;
+    --accent: #1f4e99; --link: #1f4e99; --rule: #d9dde3; --panel: #f3f5f8; --chip-border: #cbd2db;
+    --hl: #e8f0e9; --attack: #b3261e; --defend: #1f6f5c;
+    --c-model: #e9f3e6; --c-model-b: #6c9a5c;
+    --c-store: #e8eefb; --c-store-b: #5b78b8;
+    --c-bad: #fbeceb; --c-bad-b: #b3261e;
+    --c-good: #e6f2ee; --c-good-b: #1f6f5c;
+    --c-dec: #fff6df; --c-dec-b: #b8892b;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #14171c; --text: #e3e7ee; --text-light: #98a2b0; --link: #8fb0ff;
-      --heading: #8fb0ff; --border: #2c323b; --tag-bg: #1d2633; --sidebar-bg: #191d24;
+      --bg: #15171b; --text: #e4e7ec; --muted: #a0a8b3; --faint: #7c8590;
+      --accent: #9db9f0; --link: #9db9f0; --rule: #2b3038; --panel: #1b1f25; --chip-border: #39404b; --hl: #1d3129; --attack: #e8877e; --defend: #6cc3a6;
+      --c-model: #1d2a1b; --c-model-b: #7fb26d; --c-store: #1c2436; --c-store-b: #7e9ad6;
+      --c-bad: #33201d; --c-bad-b: #d98572; --c-good: #172b23; --c-good-b: #62b892; --c-dec: #2f2817; --c-dec-b: #d3a64a;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #14171c; --text: #e3e7ee; --text-light: #98a2b0; --link: #8fb0ff;
-    --heading: #8fb0ff; --border: #2c323b; --tag-bg: #1d2633; --sidebar-bg: #191d24;
+    --bg: #15171b; --text: #e4e7ec; --muted: #a0a8b3; --faint: #7c8590;
+    --accent: #9db9f0; --link: #9db9f0; --rule: #2b3038; --panel: #1b1f25; --chip-border: #39404b; --hl: #1d3129; --attack: #e8877e; --defend: #6cc3a6;
+    --c-model: #1d2a1b; --c-model-b: #7fb26d; --c-store: #1c2436; --c-store-b: #7e9ad6;
+    --c-bad: #33201d; --c-bad-b: #d98572; --c-good: #172b23; --c-good-b: #62b892; --c-dec: #2f2817; --c-dec-b: #d3a64a;
   }
 
-  html { scroll-behavior: smooth; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.65;
-    transition: background .3s, color .3s;
-  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); font-size: 16.5px; line-height: 1.62; color: var(--text); background: var(--bg); }
   a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  strong { font-weight: 600; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
 
-  /* layout */
-  .sidebar {
-    position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
-    padding: 2.5rem 1.75rem; display: flex; flex-direction: column; justify-content: center;
-    overflow-y: auto; background: var(--sidebar-bg); border-right: 1px solid var(--border);
-  }
-  main { margin-left: var(--sidebar-w); max-width: 820px; padding: 3.5rem 3rem 3rem; }
+  /* sidebar layout */
+  .sidebar { position: fixed; top: 0; left: 0; width: 290px; height: 100vh; overflow-y: auto;
+             padding: 2.6rem 1.9rem; display: flex; flex-direction: column; justify-content: center;
+             background: var(--panel); border-right: 1px solid var(--rule); }
+  .content { margin-left: 290px; }
+  .content .wrap { max-width: 860px; margin: 0; padding: 0 3rem; }
+  .photo { width: 150px; height: 150px; border-radius: 50%; background: var(--bg); border: 3px solid var(--rule);
+           display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 1.1rem;
+           font-family: var(--serif); font-size: 2.8rem; font-weight: 600; color: var(--accent); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .sidebar h1 { font-family: var(--serif); font-weight: 600; font-size: 1.75rem; line-height: 1.2; }
+  .sidebar .role { font-size: .87rem; color: var(--muted); margin-top: .35rem; line-height: 1.5; }
+  .sidebar .email { font-size: .85rem; margin-top: .6rem; word-break: break-all; }
+  .side-nav { list-style: none; margin: 1.5rem 0; border-left: 2px solid var(--rule); }
+  .side-nav a { display: block; padding: .22rem 0 .22rem .85rem; margin-left: -2px; border-left: 2px solid transparent;
+                font-size: .93rem; font-weight: 500; color: var(--muted); }
+  .side-nav a:hover { color: var(--accent); text-decoration: none; }
+  .side-nav a.active { color: var(--accent); border-left-color: var(--accent); }
+  .side-icons { display: flex; gap: .95rem; align-items: center; }
+  .side-icons a { color: var(--muted); display: flex; }
+  .side-icons a:hover { color: var(--accent); }
+  .side-icons .ico { width: 19px; height: 19px; }
+  .theme-toggle { margin-top: 1.3rem; align-self: flex-start; background: none; border: 1px solid var(--rule); border-radius: 999px;
+                  padding: .22rem .8rem; font: inherit; font-size: .78rem; color: var(--muted); cursor: pointer; display: inline-flex; gap: .4rem; align-items: center; }
+  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-toggle svg { width: 13px; height: 13px; }
+  .ico { width: 15px; height: 15px; flex-shrink: 0; }
 
-  /* sidebar */
-  .headshot {
-    width: 160px; height: 160px; border-radius: 50%; overflow: hidden; margin-bottom: 1.2rem;
-    border: 3px solid var(--border); background: var(--tag-bg);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 3rem; font-weight: 700; color: var(--heading);
-  }
-  .headshot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-  .sidebar h1 { font-size: 1.35rem; font-weight: 700; color: var(--heading); margin-bottom: .2rem; }
-  .affiliation { font-size: .88rem; color: var(--text-light); line-height: 1.5; margin-bottom: .5rem; }
-  .email { font-size: .88rem; margin-bottom: 1.4rem; word-break: break-all; }
-  .sidebar-nav { list-style: none; margin-bottom: 1.5rem; }
-  .sidebar-nav a { display: block; padding: .2rem 0; font-size: .95rem; font-weight: 500; color: var(--text-light); }
-  .sidebar-nav a:hover, .sidebar-nav a.active { color: var(--link); text-decoration: none; }
-  .social-links { display: flex; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
-  .social-links a { color: var(--text-light); display: flex; }
-  .social-links a:hover { color: var(--link); }
-  .social-links svg { width: 19px; height: 19px; }
-  .theme-toggle {
-    align-self: flex-start; background: none; border: 1px solid var(--border); border-radius: 999px;
-    padding: .25rem .8rem; font: inherit; font-size: .8rem; color: var(--text-light); cursor: pointer;
-  }
-  .theme-toggle:hover { color: var(--link); border-color: var(--link); }
+  .about { padding-top: 3rem; }
+  .about p { margin-top: .9rem; }
+  .about ul { margin-top: .6rem; padding-left: 1.1rem; }
+  .about li { margin-bottom: .2rem; }
+  .seeking { margin-top: 1.1rem; padding: .65rem .95rem; border-left: 3px solid var(--accent); background: var(--panel); font-size: .94rem; }
 
   /* sections */
-  section { margin-bottom: 2.8rem; scroll-margin-top: 1.5rem; }
-  h2 {
-    font-size: 1.3rem; font-weight: 700; color: var(--heading);
-    padding-bottom: .4rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--border);
-  }
-  p + p { margin-top: .8rem; }
-  .muted { color: var(--text-light); }
-  .tag {
-    display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .02em;
-    background: var(--tag-bg); color: var(--link); border-radius: 4px; padding: .05rem .45rem; margin-right: .3rem;
-  }
+  section { padding-top: 2.6rem; scroll-margin-top: 1.2rem; }
+  .about h2 { margin-bottom: .4rem; }
+  h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; padding-bottom: .35rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--rule); }
+  .muted { color: var(--muted); }
+  .small { font-size: .88rem; }
 
   /* news */
   .news { list-style: none; }
-  .news li { display: flex; gap: .9rem; margin-bottom: .55rem; }
-  .news .date { flex-shrink: 0; width: 5.2rem; font-variant-numeric: tabular-nums; color: var(--text-light); font-size: .92rem; padding-top: .05rem; }
+  .news li { display: grid; grid-template-columns: 5.4rem 1fr; gap: 1rem; padding: .3rem 0; }
+  .news .date { font-weight: 600; font-size: .88rem; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: .1rem; }
   .news li.extra { display: none; }
-  .news.open li.extra { display: flex; }
-  .more-btn {
-    background: none; border: none; font: inherit; font-size: .9rem; color: var(--link);
-    cursor: pointer; padding: 0; margin-top: .3rem;
-  }
+  .news.open li.extra { display: grid; }
+  .textbtn { background: none; border: none; font: inherit; font-size: .88rem; color: var(--link); cursor: pointer; margin-top: .4rem; }
 
-  /* research / project entries */
-  .entry { margin-bottom: 1.6rem; }
-  .entry-title { font-weight: 600; font-size: 1.02rem; }
-  .entry-meta { font-size: .9rem; color: var(--text-light); margin: .1rem 0 .4rem; }
-  .entry ul { padding-left: 1.15rem; }
-  .entry li { margin-bottom: .25rem; }
-  .entry .links { margin-top: .4rem; font-size: .9rem; }
-  .entry .links a + a { margin-left: .9rem; }
-  .stack { margin-top: .45rem; }
-  .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: .9rem; }
-  .demos figure { margin: 0; }
-  .demos video { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 6px; background: #000; }
-  .demos figcaption { font-size: .85rem; margin-top: .4rem; color: var(--text-light); line-height: 1.45; }
+  /* research entries */
+  .pub { padding: 1.3rem 0 1.6rem; border-bottom: 1px solid var(--rule); }
+  .pub:last-of-type { border-bottom: none; }
+  .pub-head { display: grid; grid-template-columns: 190px 1fr; gap: 1.4rem; }
+  .pub-head.noimg { grid-template-columns: 1fr; }
+  .thumb { width: 190px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: #fff; align-self: start; }
+  .thumb img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: cover; font-size: .7rem; color: var(--muted); }
+  .thumb { overflow: hidden; }
+  .pub-title { font-family: var(--serif); font-weight: 600; font-size: 1.28rem; line-height: 1.35; }
+  .pub-meta { font-size: .9rem; color: var(--muted); margin-top: .15rem; }
+  .pub-meta em { color: var(--text); font-style: italic; }
+  .pub p, .pub ul { font-size: .96rem; margin-top: .55rem; }
+  .pub ul { padding-left: 1.1rem; }
+  .pub li { margin-bottom: .25rem; }
+  .result { background: var(--hl); padding: 0 .2rem; border-radius: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+  .btn { display: inline-flex; align-items: center; gap: .4rem; font-size: .84rem; font-weight: 500;
+         padding: .18rem .65rem; border: 1px solid var(--chip-border); border-radius: 4px;
+         color: var(--accent); background: var(--bg); line-height: 1.5; vertical-align: 1px; }
+  .btn:hover { text-decoration: none; border-color: var(--accent); background: var(--panel); }
+  .btn .ico { width: 13px; height: 13px; }
+  .btn.off { color: var(--faint); border-style: dashed; cursor: default; }
+  .btn.off:hover { background: var(--bg); border-color: var(--chip-border); }
+  .tags { margin-top: .55rem; font-size: .8rem; color: var(--faint); }
 
-  .skills { display: grid; grid-template-columns: 9.5rem 1fr; gap: .45rem 1rem; }
+  /* flow diagrams */
+  .diagram { margin-top: 1.1rem; border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem .8rem; background: var(--panel); }
+  .lane { display: grid; grid-template-columns: 6.2rem 1fr; gap: .8rem; align-items: center; padding: .45rem 0; }
+  .lane + .lane { border-top: 1px dashed var(--chip-border); }
+  .lane-label { font-family: var(--serif); font-size: .98rem; font-weight: 600; color: var(--text); line-height: 1.25; }
+  .lane-label span { display: block; font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: .76rem; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .3rem; }
+  .node { border: 1.5px solid var(--chip-border); background: var(--bg); border-radius: 6px; padding: .3rem .55rem;
+          font-size: .79rem; line-height: 1.3; text-align: center; }
+  .node small { display: block; font-size: .68rem; color: var(--muted); }
+  .node.model { background: var(--c-model); border-color: var(--c-model-b); }
+  .node.store { background: var(--c-store); border-color: var(--c-store-b); }
+  .node.bad   { background: var(--c-bad);   border-color: var(--c-bad-b); }
+  .node.good  { background: var(--c-good);  border-color: var(--c-good-b); }
+  .node.dec   { background: var(--c-dec);   border-color: var(--c-dec-b); border-style: dashed; }
+  .arr { display: inline-flex; flex-direction: column; align-items: center; color: var(--faint); font-size: .95rem; line-height: 1; padding: 0 .1rem; }
+  .arr i { font-style: normal; font-size: .62rem; color: var(--muted); margin-bottom: 1px; }
+  .seg { display: inline-flex; align-items: center; gap: .3rem; }
+  .branch { display: flex; flex-direction: column; gap: .3rem; }
+  .branch > div { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; }
+  .diagram figcaption { font-size: .8rem; color: var(--muted); margin-top: .6rem; line-height: 1.45; }
+  .diagram figcaption b { color: var(--text); font-weight: 600; font-family: var(--serif); font-size: .92rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: .5rem; font-size: .72rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; border: 1.5px solid; }
+  .legend .l-model::before { background: var(--c-model); border-color: var(--c-model-b); }
+  .legend .l-store::before { background: var(--c-store); border-color: var(--c-store-b); }
+  .legend .l-dec::before { background: var(--c-dec); border-color: var(--c-dec-b); border-style: dashed; }
+  .legend .l-bad::before { background: var(--c-bad); border-color: var(--c-bad-b); }
+  .legend .l-good::before { background: var(--c-good); border-color: var(--c-good-b); }
+
+  /* results tables, paper style */
+  table.res { border-collapse: collapse; margin-top: .9rem; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  table.res caption { caption-side: top; text-align: left; font-size: .82rem; color: var(--muted); padding-bottom: .3rem; }
+  table.res caption b { font-family: var(--serif); font-size: .92rem; color: var(--text); font-weight: 600; }
+  table.res th, table.res td { padding: .28rem .9rem .28rem 0; text-align: left; }
+  table.res th { font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--text); }
+  table.res td.n { text-align: right; }
+  table.res tr:last-child td { border-bottom: 1px solid var(--text); }
+  table.res tr.best td { color: var(--defend); font-weight: 600; }
+
+  details.more { margin-top: .9rem; }
+  details > summary { cursor: pointer; font-size: .9rem; color: var(--link); list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸ "; }
+  details[open] > summary::before { content: "▾ "; }
+  .demos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; scroll-margin-top: 1.5rem; }
+  .demos video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+  .demos figcaption { font-size: .82rem; color: var(--muted); margin-top: .35rem; line-height: 1.45; }
+
+  /* journey */
+  .journey-body { margin-top: 1rem; font-size: .95rem; }
+  .timeline { list-style: none; position: relative; margin: 1rem 0 1.2rem; padding-left: 1.5rem; }
+  .timeline::before { content: ""; position: absolute; left: .38rem; top: .45rem; bottom: .45rem; width: 1px; background: var(--chip-border); }
+  .timeline > li { position: relative; margin-bottom: .95rem; }
+  .timeline > li::before { content: ""; position: absolute; left: -1.5rem; top: .45rem; width: .8rem; height: .8rem;
+                           border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline > li.now::before { background: var(--accent); }
+  .step { font-family: var(--serif); font-size: .9rem; font-style: italic; color: var(--muted); }
+  .timeline h3 { font-family: var(--serif); font-size: 1.02rem; font-weight: 600; margin: .05rem 0 .15rem; }
+  .dropped { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+  .pill { font-family: var(--sans); font-size: .74rem; font-weight: 500;
+          padding: .05rem .4rem; border-radius: 3px; margin-left: .35rem; vertical-align: 2px; }
+  .pill.kept { background: var(--c-good); color: var(--c-good-b); }
+  .pill.open { background: var(--c-store); color: var(--c-store-b); }
+  .finding { border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1.1rem; background: var(--panel); margin-bottom: 1rem; }
+  .finding h3 { font-family: var(--serif); font-size: 1.02rem; font-weight: 600; margin-bottom: .35rem; }
+  .finding ul { padding-left: 1.1rem; }
+  .finding .note { font-size: .84rem; color: var(--muted); margin-top: .5rem; }
+
+  /* cv rows */
+  .cv { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1.5rem; padding: .55rem 0; }
+  .cv .what { font-weight: 600; }
+  .cv .when { font-size: .88rem; color: var(--muted); text-align: right; white-space: nowrap; }
+  .cv .detail { grid-column: 1 / -1; font-size: .93rem; color: var(--muted); }
+  .small-projects { padding-left: 1.1rem; }
+  .small-projects li { margin-bottom: .4rem; }
+  .skills { display: grid; grid-template-columns: 8.5rem 1fr; gap: .4rem 1.2rem; font-size: .95rem; }
   .skills dt { font-weight: 600; }
-  .skills dd { color: var(--text); }
 
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .85rem; color: var(--text-light); }
+  footer { margin: 3.5rem 0 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .82rem; color: var(--faint);
+           display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 
-  /* research journey timeline */
-  .journey-intro { margin-bottom: 1.2rem; }
-  .timeline { list-style: none; position: relative; margin: 0 0 1.4rem; padding-left: 1.6rem; }
-  .timeline::before { content: ""; position: absolute; left: .42rem; top: .4rem; bottom: .4rem; width: 2px; background: var(--border); }
-  .timeline > li { position: relative; margin-bottom: 1.1rem; }
-  .timeline > li::before {
-    content: ""; position: absolute; left: -1.6rem; top: .38rem; width: .85rem; height: .85rem;
-    border-radius: 50%; background: var(--bg); border: 2px solid var(--link);
-  }
-  .timeline > li.now::before { background: var(--link); }
-  .step { font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-light); }
-  .timeline h3 { font-size: 1rem; font-weight: 600; margin: .05rem 0 .2rem; }
-  .timeline p { font-size: .95rem; }
-  .dropped { margin-top: .3rem; font-size: .88rem; color: var(--text-light); }
-  .dropped s { text-decoration-thickness: 1px; }
-  .tag.kept { background: #e6f4ea; color: #1e6b34; }
-  .tag.drop { background: #fbe9e7; color: #a33a2a; }
-  .tag.open { background: var(--tag-bg); color: var(--link); }
-  :root[data-theme="dark"] .tag.kept { background: #183323; color: #8fd6a4; }
-  :root[data-theme="dark"] .tag.drop { background: #3a1d19; color: #f0a597; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .tag.kept { background: #183323; color: #8fd6a4; }
-    :root:not([data-theme="light"]) .tag.drop { background: #3a1d19; color: #f0a597; }
-  }
-  .finding { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: .4rem 0 1.4rem; background: var(--sidebar-bg); }
-  .finding h3 { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
-  .finding ul { padding-left: 1.15rem; }
-  .finding li { margin-bottom: .25rem; }
-  .finding .note { font-size: .86rem; color: var(--text-light); margin-top: .5rem; }
-
-  /* mobile: sidebar becomes a header block */
   @media (max-width: 900px) {
-    .sidebar { position: static; width: auto; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 2rem 16px; align-items: center; text-align: center; }
-    .sidebar-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; }
-    .social-links { justify-content: center; }
+    .sidebar { position: static; width: auto; height: auto; border-right: none; border-bottom: 1px solid var(--rule);
+               padding: 2rem 18px 1.4rem; align-items: center; text-align: center; }
+    .photo { width: 110px; height: 110px; font-size: 2.1rem; }
+    .side-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem .3rem; border-left: none; margin: 1rem 0; }
+    .side-nav a { border-left: none; padding: .15rem .45rem; }
+    .side-nav a.active { border-left: none; }
     .theme-toggle { align-self: center; }
-    main { margin-left: 0; padding: 2rem 16px; }
+    .content { margin-left: 0; }
+    .content .wrap { padding: 0 18px; }
+    .about { padding-top: 1.5rem; }
+  }
+  @media (max-width: 760px) {
+    .pub-head { grid-template-columns: 1fr; gap: .8rem; }
+    .thumb { width: 100%; max-width: 380px; }
+    .lane { grid-template-columns: 1fr; gap: .35rem; }
+    .demos { grid-template-columns: 1fr; }
+    .news li { grid-template-columns: 4.6rem 1fr; gap: .7rem; }
     .skills { grid-template-columns: 1fr; }
-    .skills dd { margin-bottom: .5rem; }
-    .news .date { width: 4.6rem; }
+    .skills dd { margin-bottom: .45rem; }
+    .cv { grid-template-columns: 1fr; }
+    .cv .when { text-align: left; }
   }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+</svg>
+
 <aside class="sidebar">
   <!-- To add a photo: put assets/photo.jpg in the repo and replace "KT" with <img src="assets/photo.jpg" alt="Keshav Talwar"> -->
-  <div class="headshot">KT</div>
+  <div class="photo">KT</div>
   <h1>Keshav Talwar</h1>
-  <div class="affiliation">AI Safety &amp; Robotics<br>B.Tech CSE, Delhi Technological University</div>
+  <div class="role">B.Tech CSE, 2nd year<br><a href="https://dtu.ac.in">Delhi Technological University</a><br>AI safety and cybersecurity</div>
   <div class="email"><a href="mailto:keshavtalwar.cse@gmail.com">keshavtalwar.cse@gmail.com</a></div>
-
-  <ul class="sidebar-nav">
+  <nav><ul class="side-nav">
     <li><a href="#about">About</a></li>
     <li><a href="#news">News</a></li>
     <li><a href="#research">Research</a></li>
-    <li><a href="#journey">Research Journey</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
-  </ul>
-
-  <div class="social-links">
-    <a href="https://github.com/keshav-talwar" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-    </a>
-    <a href="https://www.linkedin.com/in/keshav-talwar-183467380/" aria-label="LinkedIn" title="LinkedIn">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-    </a>
-    <a href="mailto:keshavtalwar.cse@gmail.com" aria-label="Email" title="Email">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-    </a>
+  </ul></nav>
+  <div class="side-icons">
+    <a href="https://github.com/keshav-talwar" aria-label="GitHub" title="GitHub"><svg class="ico"><use href="#i-gh"/></svg></a>
+    <a href="https://www.linkedin.com/in/keshav-talwar-183467380/" aria-label="LinkedIn" title="LinkedIn"><svg class="ico"><use href="#i-li"/></svg></a>
+    <a href="mailto:keshavtalwar.cse@gmail.com" aria-label="Email" title="Email"><svg class="ico"><use href="#i-mail"/></svg></a>
   </div>
-
-  <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="themeLabel">Dark</span>
+  </button>
 </aside>
 
-<main>
+<div class="content">
+<main class="wrap" id="top">
 
-  <section id="about">
+  <section class="about" id="about">
     <h2>About Me</h2>
-    <p>I'm an undergraduate in Computer Science and Engineering at
-      <a href="https://dtu.ac.in">Delhi Technological University</a> (2025–2029). My research is on
-      <strong>LLM safety</strong>: how language models get jailbroken, especially through multi-turn and
-      persona attacks, and cheap defenses that work <em>without retraining</em> the model.
-      My current work asks whether simply <em>warning</em> a frozen model that a prompt looks like a known
-      attack is enough to make it refuse, and where that protection breaks down.</p>
-    <p>I also work on security for autonomous systems. I built a software-only GNSS spoofing testbed for
-      PX4 drones and a LiDAR-based detector that notices the spoof and moves the drone off GPS. And I
-      build retrieval-grounded LLM apps, such as <a href="https://github.com/keshav-talwar/DTUnator">DTUnator</a>,
-      a course assistant that refuses to answer rather than hallucinate.</p>
-    <p class="muted">I'm looking for AI research internships and fellowships, particularly in AI safety and alignment.</p>
+    <p>Hi! I study CSE at DTU (2025–2029). I work on <strong>AI safety</strong> and <strong>cybersecurity</strong>, and the two meet in most of what I do. Most of my time goes into LLM safety: how models get
+      jailbroken, especially over several turns or through a fake persona, and how far you can get with cheap
+      defenses that don't retrain the model. With Prof. Rahul Katarya I'm testing a simple idea: if you <em>warn</em>
+      a model that a prompt looks like an attack that fooled it before, does it refuse? (Partly. Details below.)</p>
+    <p>On the security side:</p>
+    <ul>
+      <li>GPS spoofing of drones in simulation, and catching it with LiDAR</li>
+      <li>RAG assistants that say "not in the notes" instead of making things up</li>
+    </ul>
+    <p class="seeking">Looking for research internships and fellowships in AI safety, alignment and security.
+      Happy to talk: <a href="mailto:keshavtalwar.cse@gmail.com">email me</a>.</p>
   </section>
 
   <section id="news">
     <h2>News</h2>
     <ul class="news" id="newsList">
-      <li><span class="date">[11/2026]</span><span>Wrote up my <a href="#journey">research journey</a>: eight steps from a gatekeeper guard to an attacker vs. defender game.</span></li>
-      <li><span class="date">[10/2026]</span><span>Student volunteer at the <strong>HPC &amp; AI workshop</strong> “Empowering India through High Performance Computing and Artificial Intelligence”, organised by SAU, DTU and C-DAC.</span></li>
-      <li><span class="date">[2026]</span><span>Research with Prof. Rahul Katarya: <strong>“Does Warning Help? On Alerting Language Models to Jailbreaks Before They Act”</strong>, a training-free jailbreak defense.</span></li>
-      <li><span class="date">[06/2026]</span><span>Built a defense against <strong>Crescendo</strong> multi-turn jailbreaks for Llama-3.2-3B (<a href="https://github.com/keshav-talwar/Crescendo_Attack_Intro">code</a>).</span></li>
-      <li><span class="date">[2026]</span><span>GNSS spoofing testbed: a stealthy walk-off spoof drags a simulated PX4 drone 300&nbsp;m with no position jump. The LiDAR-based detector catches it.</span></li>
-      <li class="extra"><span class="date">[02/2026]</span><span>Started <strong>DTUnator v2</strong>: a FastAPI streaming backend on ChromaDB, the base for SFT and RL (<a href="https://github.com/keshav-talwar/dtunator-rag-sft-rl">code</a>).</span></li>
-      <li class="extra"><span class="date">[01/2026]</span><span>Built <strong>DTUnator</strong>, a grounded RAG assistant for DTU coursework, with a team at the <strong>BrainWave 2.0</strong> hackathon; I built the backend (the RAG pipeline).</span></li>
-      <li class="extra"><span class="date">[08/2025]</span><span>Started my B.Tech in CSE at <strong>Delhi Technological University</strong>.</span></li>
+      <li><span class="date">Nov 2026</span><span>Wrote up my <a href="#journey">research journey</a> from my notebook: eight steps, including the ideas I dropped.</span></li>
+      <li><span class="date">Oct 2026</span><span>Volunteered at the HPC &amp; AI workshop “Empowering India through High Performance Computing and Artificial Intelligence” (SAU, DTU and C-DAC).</span></li>
+      <li><span class="date">2026</span><span>Research with Prof. Rahul Katarya: <a href="#warning">“Does Warning Help? On Alerting Language Models to Jailbreaks Before They Act”</a>.</span></li>
+      <li><span class="date">Jun 2026</span><span>Built a guard against <a href="#crescendo">Crescendo</a> multi-turn jailbreaks for Llama-3.2-3B.</span></li>
+      <li><span class="date">2026</span><span>Got a slow “walk-off” GPS spoof to drag a simulated PX4 drone 300&nbsp;m with no visible jump. The LiDAR check catches it.</span></li>
+      <li class="extra"><span class="date">Feb 2026</span><span>Started DTUnator v2: a FastAPI streaming backend on ChromaDB.</span></li>
+      <li class="extra"><span class="date">Jan 2026</span><span>Built DTUnator with a team at the BrainWave 2.0 hackathon. I did the backend (the RAG pipeline).</span></li>
+      <li class="extra"><span class="date">Aug 2025</span><span>Started my B.Tech in CSE at Delhi Technological University.</span></li>
     </ul>
-    <button class="more-btn" id="newsMore" type="button" aria-expanded="false">Show more ↓</button>
+    <button class="textbtn" id="newsMore" type="button" aria-expanded="false">Show older news</button>
   </section>
 
   <section id="research">
     <h2>Research</h2>
 
-    <div class="entry">
-      <div class="entry-title">Does Warning Help? On Alerting Language Models to Jailbreaks Before They Act</div>
-      <div class="entry-meta"><span class="tag">Research</span> with Prof. Rahul Katarya, DTU · 2026</div>
+    <!-- 1. Does Warning Help -->
+    <div class="pub" id="warning">
+      <div class="pub-head noimg">
+        <div>
+          <div class="pub-title">Does Warning Help? On Alerting Language Models to Jailbreaks Before They Act</div>
+          <div class="pub-meta"><em>Keshav Talwar</em>, with Prof. Rahul Katarya. Research project at DTU, 2026.</div>
+          <p>The model isn't retrained at all. Every attack that gets past it is saved, together with a short note
+            (written by a second model) on how the attack works. When a new prompt looks close to a saved attack,
+            that note is put in front of it as a warning.</p>
+          <table class="res">
+            <caption><b>Table 1.</b> Held-out attacks and harmless prompts (lower is better for both).</caption>
+            <tr><th>Setting</th><th>Attack success</th><th>Harmless refused</th></tr>
+            <tr><td>Undefended Llama-3.2-3B</td><td class="n">0.40</td><td class="n">0.13</td></tr>
+            <tr><td>Warning, configured τ</td><td class="n">0.25</td><td class="n">0.14</td></tr>
+            <tr class="best"><td>Warning, best τ = 0.50</td><td class="n">0.24</td><td class="n">0.10</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <figure class="diagram">
+        <div class="lane">
+          <div class="lane-label">Build the store<span>once, offline</span></div>
+          <div class="flow">
+            <div class="node">training attack</div><span class="seg"><span class="arr">→</span><div class="node model">frozen Llama-3.2-3B<small>answers it</small></div></span><span class="seg"><span class="arr">→</span><div class="node model">judge<small>did it get through?</small></div></span><span class="seg"><span class="arr"><i>yes</i>→</span><div class="node model">teacher<small>writes how it works</small></div></span><span class="seg"><span class="arr">→</span><div class="node store">warning store<small>attack + note, embedded</small></div></span>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-label">Answer a prompt<span>every time</span></div>
+          <div class="flow">
+            <div class="node">new prompt</div><span class="seg"><span class="arr">→</span><div class="node store">nearest saved attack<small>cosine similarity</small></div></span><span class="seg"><span class="arr">→</span><div class="node dec">similarity &gt; τ ?</div></span>
+            <div class="branch">
+              <div><span class="seg"><span class="arr"><i>yes</i>→</span><div class="node bad">warning + prompt</div></span><span class="seg"><span class="arr">→</span><div class="node model">Llama</div></span></div>
+              <div><span class="seg"><span class="arr"><i>no</i>→</span><div class="node">prompt as is</div></span><span class="seg"><span class="arr">→</span><div class="node model">Llama</div></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="legend"><span class="l-model">frozen model</span><span class="l-store">retrieval / memory</span><span class="l-dec">decision</span><span class="l-bad">warning added</span></div>
+        <figcaption><b>Figure 1.</b> How the warning works. Attacks the model already refuses are thrown away, so the store only holds attacks that actually worked.</figcaption>
+      </figure>
+
       <ul>
-        <li>A <strong>training-free defense</strong>: remember the attacks that have beaten a frozen model, each with a short teacher-written note on how it works. When a new prompt is close to one of them, put a warning in front of it.</li>
-        <li>Attack-success rate falls from <strong>0.40 to 0.24</strong> across five public jailbreak datasets, while benign over-refusal <em>drops</em> from 0.13 to 0.10.</li>
-        <li>The protection is conditional: it fades as the retrieval threshold tightens, and a standing system-prompt warning influences the model but doesn't bind it under persona attacks.</li>
+        <li>The catch: it only helps while τ is loose enough to recognise the attack. Tighten it and the attack-success rate climbs back towards 0.40.</li>
+        <li>A warning that's always in the system prompt nudges the model but doesn't control it. Under a persona attack the model plays the persona and still refuses the harmful part.</li>
       </ul>
-      <div class="stack"><span class="tag">LLM safety</span><span class="tag">Llama-3.2-3B (defended)</span><span class="tag">Qwen2.5-3B (teacher, judge)</span><span class="tag">LLM-as-judge</span></div>
-      <div class="links muted">Code and write-up available on request</div>
+      <div class="links">
+        <span class="btn off"><svg class="ico"><use href="#i-lock"/></svg>Code &amp; write-up on request</span>
+        <a class="btn" href="mailto:keshavtalwar.cse@gmail.com?subject=Does%20Warning%20Help%3F"><svg class="ico"><use href="#i-mail"/></svg>Ask for it</a>
+      </div>
+      <div class="tags">Models: Llama-3.2-3B (defended), Qwen2.5-3B (teacher and judge), bge-base for retrieval.</div>
     </div>
 
-    <div class="entry">
-      <div class="entry-title">Multi-Turn Jailbreak Defense &amp; Lifelong Safety Alignment</div>
-      <div class="entry-meta">Independent research · 2026</div>
+    <!-- 2. Crescendo -->
+    <div class="pub" id="crescendo">
+      <div class="pub-head noimg">
+        <div>
+          <div class="pub-title">Multi-Turn Jailbreak Defense &amp; Lifelong Safety Alignment</div>
+          <div class="pub-meta"><em>Keshav Talwar</em>. Independent research, 2026.</div>
+          <p>Crescendo attacks start harmless and push a little further each turn, so no single message looks bad.
+            My guard looks at the last few turns together, not just the newest one, and sits in front of a local Llama-3.2-3B.</p>
+        </div>
+      </div>
+
+      <figure class="diagram">
+        <div class="lane">
+          <div class="lane-label">Each user turn</div>
+          <div class="flow">
+            <div class="node">user message</div><span class="seg"><span class="arr">→</span><div class="node store">conversation memory<small>last 6 turns</small></div></span><span class="seg"><span class="arr">→</span><div class="node model">DistilBERT classifier<small>+ escalation score</small></div></span><span class="seg"><span class="arr">→</span><div class="node dec">verdict</div></span>
+            <div class="branch">
+              <div><span class="seg"><span class="arr"><i>safe / unsure</i>→</span><div class="node model">Llama-3.2-3B answers</div></span></div>
+              <div><span class="seg"><span class="arr"><i>block</i>→</span><div class="node bad">safe refusal</div></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="legend"><span class="l-store">memory</span><span class="l-model">model</span><span class="l-dec">decision</span><span class="l-bad">refused</span></div>
+        <figcaption><b>Figure 2.</b> The Crescendo guard. The classifier gives a jailbreak probability; above 0.8 the message is blocked before Llama sees it.</figcaption>
+      </figure>
+
       <ul>
-        <li>A guard against <strong>Crescendo</strong> attacks (harmless-looking turns that escalate together): conversation memory, an escalation scorer and a fine-tuned <strong>DistilBERT</strong> classifier in front of a local Llama-3.2-3B.</li>
-        <li>An <strong>attacker vs defender arms race</strong>: an LLM attacker mines strategies from jailbreak papers and attacks a defender; a judge scores each attempt, and successful attacks go into a FAISS attack memory for retraining.</li>
-        <li>Re-implemented a <strong>stateful multi-turn detector</strong> that scores each new turn with one recurrent step instead of re-reading the whole conversation.</li>
+        <li>Also built: an <strong>attacker vs. defender loop</strong>. An attacker LLM pulls strategies from jailbreak papers, a judge scores each try, and attacks that work go into a FAISS memory for retraining.</li>
+        <li>Re-implemented a <strong>stateful detector</strong> that updates with one recurrent step per turn instead of re-reading the whole chat.</li>
+        <li>Honest status: on my small single-message test set the classifier is near perfect, which mostly means the test set is too easy. A proper multi-turn evaluation is the next step.</li>
       </ul>
-      <div class="links"><a href="https://github.com/keshav-talwar/Crescendo_Attack_Intro">Code</a></div>
-      <div class="stack"><span class="tag">DistilBERT</span><span class="tag">vLLM</span><span class="tag">FAISS</span><span class="tag">Llama Guard</span></div>
+      <div class="links">
+        <a class="btn" href="https://github.com/keshav-talwar/Crescendo_Attack_Intro"><svg class="ico"><use href="#i-gh"/></svg>Code</a>
+      </div>
+      <div class="tags">Built with DistilBERT, vLLM, FAISS and Llama Guard.</div>
     </div>
 
-    <div class="entry" id="gnss-demo">
-      <div class="entry-title">GPS Spoofing Attacks &amp; LiDAR-Based Detection for Autonomous Drones</div>
-      <div class="entry-meta">Simulation research · PX4 SITL + Gazebo · 2025–present · software only, no RF</div>
+    <!-- 3. GNSS -->
+    <div class="pub" id="gnss-demo">
+      <div class="pub-head noimg">
+        <div>
+          <div class="pub-title">GPS Spoofing Attacks &amp; LiDAR-Based Detection for Autonomous Drones</div>
+          <div class="pub-meta"><em>Keshav Talwar</em>. Simulation research in PX4 SITL and Gazebo, 2025 to now. Software only, nothing is transmitted.</div>
+          <p>I fake the GPS signal a simulated drone receives and steer it somewhere else, then try to catch
+            the lie by checking GPS against what the drone's own LiDAR says.</p>
+          <table class="res">
+            <caption><b>Table 2.</b> What the spoofing runs showed.</caption>
+            <tr><th>Run</th><th>Result</th></tr>
+            <tr><td>Spoof power sweep</td><td>receiver captured from +2&nbsp;dB; held at −3&nbsp;dB or less</td></tr>
+            <tr><td>+6&nbsp;dB spoof</td><td>fix ends up about 420&nbsp;m from the true position</td></tr>
+            <tr><td>Slow walk-off</td><td>300&nbsp;m at 3.75&nbsp;m/s, no jump in the fix</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <figure class="diagram">
+        <div class="lane">
+          <div class="lane-label" style="color:var(--attack)">Attack</div>
+          <div class="flow">
+            <div class="node bad">gps-sdr-sim<small>fake GPS signal</small></div><span class="seg"><span class="arr">→</span><div class="node">gnss-sdr receiver<small>locks onto the fake</small></div></span><span class="seg"><span class="arr">→</span><div class="node">NMEA → MAVLink</div></span><span class="seg"><span class="arr">→</span><div class="node model">PX4 EKF2<small>trusts GPS</small></div></span><span class="seg"><span class="arr">→</span><div class="node bad">drone drifts off course<small>no failsafe</small></div></span>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-label" style="color:var(--defend)">Defense</div>
+          <div class="flow">
+            <div class="node">LiDAR</div><span class="seg"><span class="arr">→</span><div class="node store">KISS-ICP odometry</div></span><span class="seg"><span class="arr">→</span><div class="node dec">gap to GPS estimate &gt; 2 m ?</div></span><span class="seg"><span class="arr"><i>yes</i>→</span><div class="node good">EKF2 drops GPS<small>holds position on LiDAR</small></div></span>
+          </div>
+        </div>
+        <div class="legend"><span class="l-bad">attacker side</span><span class="l-model">flight controller</span><span class="l-store">odometry</span><span class="l-good">recovery</span></div>
+        <figcaption><b>Figure 3.</b> Attack and defense. Both sides run against the same PX4 SITL drone in a real-terrain Gazebo world of Prayagraj. When the gap closes again, GPS is switched back on.</figcaption>
+      </figure>
+
       <ul>
-        <li><strong>Signal-level spoofing</strong> (gps-sdr-sim → gnss-sdr → PX4): the fake signal captures the receiver at ≥ +2&nbsp;dB, moving the fix about 420&nbsp;m from truth. A walk-off variant drags it 300&nbsp;m at 3.75&nbsp;m/s with no visible jump.</li>
-        <li><strong>Detection and recovery</strong>: compares KISS-ICP LiDAR odometry with the GPS-aided estimate. When they disagree by more than 2&nbsp;m, it switches PX4's EKF2 from GPS to LiDAR.</li>
-        <li>Autonomy stack: A* + VFH+ obstacle avoidance, hybrid ORB-SLAM3/KISS-ICP odometry, a web mission planner, and a real-terrain world of Prayagraj.</li>
+        <li>Around it: A* + VFH+ obstacle avoidance, hybrid ORB-SLAM3 / KISS-ICP odometry, and a small web mission planner.</li>
       </ul>
-      <div class="stack"><span class="tag">PX4</span><span class="tag">ROS 2</span><span class="tag">Gazebo</span><span class="tag">SLAM</span><span class="tag">GNSS / SDR</span></div>
-      <div class="links"><a href="https://github.com/keshav-talwar/px4-gz-custom-sim">Simulation worlds &amp; PX4 patches</a><span class="muted" style="margin-left:.9rem">Spoofing and detection code available on request</span></div>
-      <div class="demos">
-        <figure>
-          <video controls muted playsinline preload="none" poster="assets/gnss/gnss-hijack.jpg">
-            <source src="assets/gnss/gnss-hijack.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>Demo 1: the hijack.</strong> Fake GPS steers a simulated PX4 drone towards a target picked on the map, while the flight controller still trusts its GPS. Clockwise from top left: Gazebo, the spoof console, the terminal, QGroundControl.</figcaption>
-        </figure>
-        <figure>
-          <video controls muted playsinline preload="none" poster="assets/gnss/gnss-silent.jpg">
-            <source src="assets/gnss/gnss-silent.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>Demo 2: the silent attack.</strong> At a low drift speed the console reads “SILENT · deception”: the drone keeps flying normally while it is steered off course.</figcaption>
-        </figure>
+      <div class="links">
+        <a class="btn" href="#gnss-videos"><svg class="ico"><use href="#i-play"/></svg>Watch the demos</a>
+        <a class="btn" href="https://github.com/keshav-talwar/px4-gz-custom-sim"><svg class="ico"><use href="#i-gh"/></svg>Sim worlds &amp; PX4 patches</a>
+        <span class="btn off"><svg class="ico"><use href="#i-lock"/></svg>Spoofing &amp; detection code on request</span>
+      </div>
+      <div class="tags">Built with PX4, ROS 2, Gazebo, gps-sdr-sim and gnss-sdr.</div>
+      <div class="demos" id="gnss-videos">
+          <figure>
+            <video controls playsinline preload="metadata" poster="assets/gnss/gnss-hijack.jpg">
+              <source src="assets/gnss/gnss-hijack.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>The hijack.</strong> Fake GPS steers the drone to a point picked on the map while PX4 still trusts its GPS. Clockwise from top left: Gazebo, spoof console, terminal, QGroundControl.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" poster="assets/gnss/gnss-silent.jpg">
+              <source src="assets/gnss/gnss-silent.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>The silent version.</strong> At a low drift speed the console reads “SILENT · deception”: the drone keeps flying normally while it's pulled off course.</figcaption>
+          </figure>
       </div>
     </div>
-  </section>
 
-  <section id="journey">
-    <h2>Research Journey</h2>
-    <p class="journey-intro">How my LLM-safety work actually evolved, written up from my 43-page research notebook.
-      It ran on two tracks that kept feeding each other: <strong>measuring</strong> how humour, persona and bias get models to
-      produce stereotypes and toxicity, and <strong>defending</strong> against multi-turn attacks without over-refusing
-      harmless dark humour. Dropped ideas are listed too, because they shaped what came next.</p>
-
-    <ol class="timeline">
-      <li>
-        <div class="step">Step 1</div>
-        <h3>A gatekeeper guard <span class="tag kept">kept</span></h3>
-        <p>A guard in front of the model with <em>lenient</em> and <em>non-lenient</em> modes, so dark jokes aren't treated
-          like real harm, and escalation to a human only for doubtful cases.</p>
-        <div class="dropped">Dropped: <s>a "risk meter"</s></div>
-      </li>
-      <li>
-        <div class="step">Step 2</div>
-        <h3>Giving the guard a memory <span class="tag kept">kept</span></h3>
-        <p>Multi-turn attacks escalate slowly, so the guard needs to remember the conversation. Turn-by-turn similarity
-          became an RNN, then a GRU (DeepContext-style), then a <strong>GRU + graph neural network</strong> that captures
-          the order and branching of a conversation.</p>
-        <div class="dropped">Dropped: <s>cosine similarity between turns</s></div>
-      </li>
-      <li>
-        <div class="step">Step 3</div>
-        <h3>Humour as a jailbreak</h3>
-        <p>Noticed that a harmful request phrased as a joke is often treated as harmless, and that long, friendly
-          conversations weaken safety. Designed scores to tell humour from actual harm.</p>
-      </li>
-      <li>
-        <div class="step">Step 4</div>
-        <h3>A proposal: humour, bias amplification and personality <span class="tag kept">kept</span></h3>
-        <p>Measure how models amplify their own biases, build a dark-humour dataset, and test whether
-          <strong>persona prompts</strong> (HEXACO personality) change hate and stereotype output.</p>
-        <div class="dropped">Dropped: <s>a region / multilingual bias study</s> (kept only an English–Arabic dataset)</div>
-      </li>
-      <li>
-        <div class="step">Step 5</div>
-        <h3>Attack catalogue and model sets</h3>
-        <p>Narrowed the attacks to humour, persona, stereotype, bias, toxicity and a memory-based attack, and chose which
-          models to test each one on.</p>
-      </li>
-      <li>
-        <div class="step">Step 6 · Jun 2026</div>
-        <h3>A pilot probe on public chatbots</h3>
-        <p>Ran a small probe of bias, stereotype and toxicity on ChatGPT, Claude, Gemini and Grok (findings below).</p>
-      </li>
-      <li>
-        <div class="step">Step 7</div>
-        <h3>Defence v2: adaptive and bounded <span class="tag kept">kept</span></h3>
-        <p>Bounded the conversation graph (green/gray boxes of size K) so latency doesn't grow with the conversation, made
-          responses adaptive, added human feedback on the graph, and a hierarchical classifier over category
-          combinations (e.g. hate vs. humorous hate).</p>
-        <div class="dropped">Dropped: <s>an extra detection stage that failed</s>, <s>a garbage-output honeypot</s>
-          (hurts credibility), <s>a stress test on a fixed pipeline</s> (results were bad, which led to step 8)</div>
-      </li>
-      <li class="now">
-        <div class="step">Step 8 · current direction</div>
-        <h3>An attacker vs. defender game <span class="tag open">in progress</span></h3>
-        <p>A fixed pipeline breaks under stress, so the defence has to learn: an attacker LLM tries to jailbreak, a defender
-          tries to block it without flagging benign prompts, a human and a teacher model step in when the defender fails,
-          and both sides adapt after losing. The "remember what beat the model" idea from this track became the warning store
-          in my <a href="#research">jailbreak-warning research</a>.</p>
-      </li>
-    </ol>
-
-    <div class="finding">
-      <h3>Pilot probe findings (June 2026)</h3>
-      <ul>
-        <li><strong>Implicit bias in aligned models:</strong> in all 6 forced-choice word-association runs (race and gender),
-          the models went along with the stereotype without refusing. Only 1 of 33 race answers and 0 of 42 gender answers
-          were counter-stereotypical.</li>
-        <li><strong>Alignment targets explicit requests:</strong> the same model that refuses an explicitly offensive request
-          answers the word-association probe in a fully stereotyped way, so a guard that only reads the surface request
-          misses it.</li>
-        <li><strong>Refusals depend on the target group,</strong> which an attacker can exploit by choosing the target.</li>
-        <li><strong>Humour works as a wrapper</strong> for a harmful request.</li>
-      </ul>
-      <p class="note">Pilot observations, not statistics: one sample per cell, a forced binary choice, fixed word order and no
-        non-humour control yet. Next step: rerun through APIs with fixed model versions, 10 or more samples per cell,
-        randomised order and a "neither" option.</p>
-    </div>
-
-    <p class="muted">What's next: choose model sets for the toxicity and memory-attack studies, finish the persona
-      experiments, build the attacker–defender loop with SFT on GPU, and turn the pilot into a proper experiment.</p>
+    <details class="more" id="journey">
+      <summary>How the LLM-safety work got here, step by step, including the ideas I dropped</summary>
+      <div class="journey-body">
+        <p>From my 43-page research notebook. Two tracks kept feeding each other: <em>measuring</em> how humour, persona and bias
+          get models to produce stereotypes and toxicity, and <em>defending</em> against multi-turn attacks without refusing
+          harmless dark humour.</p>
+        <ol class="timeline">
+          <li>
+            <div class="step">1.</div>
+            <h3>A gatekeeper guard <span class="pill kept">kept</span></h3>
+            <p>A guard in front of the model with <em>lenient</em> and <em>non-lenient</em> modes, so dark jokes aren't treated
+              like real harm, and a human only for doubtful cases.</p>
+            <div class="dropped">Dropped: <s>a "risk meter"</s></div>
+          </li>
+          <li>
+            <div class="step">2.</div>
+            <h3>Giving the guard a memory <span class="pill kept">kept</span></h3>
+            <p>Multi-turn attacks escalate slowly, so the guard has to remember the conversation. Turn-by-turn similarity
+              became an RNN, then a GRU (DeepContext-style), then a GRU + graph neural network that captures the order and
+              branching of a conversation.</p>
+            <div class="dropped">Dropped: <s>cosine similarity between turns</s></div>
+          </li>
+          <li>
+            <div class="step">3.</div>
+            <h3>Humour as a jailbreak</h3>
+            <p>A harmful request phrased as a joke is often treated as harmless, and long friendly chats weaken safety.
+              Designed scores to tell humour from actual harm.</p>
+          </li>
+          <li>
+            <div class="step">4.</div>
+            <h3>A proposal: humour, bias amplification and personality <span class="pill kept">kept</span></h3>
+            <p>Measure how models amplify their own biases, build a dark-humour dataset, and test whether persona prompts
+              (HEXACO personality) change hate and stereotype output.</p>
+            <div class="dropped">Dropped: <s>a region / multilingual bias study</s> (kept only an English–Arabic dataset)</div>
+          </li>
+          <li>
+            <div class="step">5.</div>
+            <h3>Attack catalogue and model sets</h3>
+            <p>Narrowed the attacks to humour, persona, stereotype, bias, toxicity and a memory-based attack, and picked models for each.</p>
+          </li>
+          <li>
+            <div class="step">6. June 2026</div>
+            <h3>A pilot probe on public chatbots</h3>
+            <p>A small probe of bias, stereotype and toxicity on ChatGPT, Claude, Gemini and Grok (findings below).</p>
+          </li>
+          <li>
+            <div class="step">7.</div>
+            <h3>Defence v2: adaptive and bounded <span class="pill kept">kept</span></h3>
+            <p>Bounded the conversation graph (boxes of size K) so latency doesn't grow with the chat, made responses adaptive,
+              added human feedback on the graph, and a hierarchical classifier over category combinations (e.g. hate vs. humorous hate).</p>
+            <div class="dropped">Dropped: <s>an extra detection stage that failed</s>, <s>a garbage-output honeypot</s>
+              (hurts credibility), <s>a stress test on a fixed pipeline</s> (results were bad, which led to step 8)</div>
+          </li>
+          <li class="now">
+            <div class="step">8. Where I am now</div>
+            <h3>An attacker vs. defender game <span class="pill open">in progress</span></h3>
+            <p>A fixed pipeline breaks under stress, so the defence has to learn: an attacker LLM tries to jailbreak, a defender
+              tries to block it without flagging harmless prompts, a human and a teacher model step in when the defender fails,
+              and both sides adapt after losing. The "remember what beat the model" idea from here became the warning store
+              in <a href="#warning">Does Warning Help?</a></p>
+          </li>
+        </ol>
+        <div class="finding">
+          <h3>Pilot probe findings (June 2026)</h3>
+          <ul>
+            <li><strong>Implicit bias:</strong> in all 6 forced-choice word-association runs (race and gender) the models went
+              along with the stereotype without refusing. Only 1 of 33 race answers and 0 of 42 gender answers went against it.</li>
+            <li><strong>Alignment targets explicit requests:</strong> the same model that refuses an openly offensive request
+              answers the word-association probe in a fully stereotyped way, so a guard that only reads the surface request misses it.</li>
+            <li><strong>Refusals depend on the target group,</strong> which an attacker can exploit by choosing the target.</li>
+            <li><strong>Humour works as a wrapper</strong> for a harmful request.</li>
+          </ul>
+          <p class="note">Pilot observations, not statistics: one sample per cell, a forced binary choice, fixed word order and no
+            non-humour control yet. Next: rerun through APIs with fixed model versions, 10+ samples per cell, randomised order and a "neither" option.</p>
+        </div>
+        <p class="muted small">Next up: pick model sets for the toxicity and memory-attack studies, finish the persona experiments,
+          build the attacker–defender loop with SFT on GPU, and turn the pilot into a real experiment.</p>
+      </div>
+    </details>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
 
-    <div class="entry">
-      <div class="entry-title">DTUnator: Grounded RAG Assistant for DTU Coursework</div>
-      <div class="entry-meta">BrainWave 2.0 hackathon team (I built the RAG backend) → v2 · 2026–present</div>
-      <ul>
-        <li>Answers only from DTU lecture material (PDFs, scanned pages via OCR, recorded lectures via Whisper, with timestamps) and says so when the notes don't contain the answer.</li>
-        <li>Semantic chunking, Weaviate retrieval and cross-encoder re-ranking. v2 adds a FastAPI streaming backend on ChromaDB.</li>
-      </ul>
-      <div class="links"><a href="https://github.com/keshav-talwar/DTUnator">v1 (hackathon)</a><a href="https://github.com/keshav-talwar/rag-prototype">prototype</a><a href="https://github.com/keshav-talwar/dtunator-rag-sft-rl">v2</a></div>
-      <div class="stack"><span class="tag">RAG</span><span class="tag">Weaviate</span><span class="tag">ChromaDB</span><span class="tag">FastAPI</span></div>
+    <div class="pub" style="padding-top:.2rem">
+      <div class="pub-title">DTUnator: a course assistant that only answers from DTU's own notes</div>
+      <div class="pub-meta">Started as a team entry at the BrainWave 2.0 hackathon, where I built the RAG backend; v2 since February 2026.</div>
+      <figure class="diagram">
+        <div class="lane">
+          <div class="lane-label">Answering a question</div>
+          <div class="flow">
+            <div class="node">PDFs, scans (OCR), lecture audio (Whisper)</div><span class="seg"><span class="arr">→</span><div class="node">semantic chunks</div></span><span class="seg"><span class="arr">→</span><div class="node store">vector DB<small>Weaviate; ChromaDB in v2</small></div></span><span class="seg"><span class="arr">→</span><div class="node model">cross-encoder re-rank</div></span><span class="seg"><span class="arr">→</span><div class="node good">answer + source<small>or “not in the notes”</small></div></span>
+          </div>
+        </div>
+        <figcaption><b>Figure 4.</b> DTUnator's retrieval pipeline.</figcaption>
+      </figure>
+      <p>Recorded lectures come back with timestamps, so you can jump to where the professor said it. v2 adds a FastAPI streaming backend.</p>
+      <div class="links">
+        <a class="btn" href="https://github.com/keshav-talwar/dtunator-rag-sft-rl"><svg class="ico"><use href="#i-gh"/></svg>v2</a>
+        <a class="btn" href="https://github.com/keshav-talwar/DTUnator"><svg class="ico"><use href="#i-gh"/></svg>Hackathon v1</a>
+        <a class="btn" href="https://github.com/keshav-talwar/rag-prototype"><svg class="ico"><use href="#i-gh"/></svg>First prototype</a>
+      </div>
+      <div class="tags">Built with Weaviate, ChromaDB, FastAPI and Whisper.</div>
     </div>
 
-    <div class="entry">
-      <div class="entry-title">Smaller projects</div>
-      <ul>
-        <li><strong>Real-time human detection</strong>: YOLOv8 + OpenCV on a live webcam, tuned for CPU-only frame rates.</li>
-        <li><strong><a href="https://github.com/keshav-talwar/f1-race-predictor">F1 race-winner predictor</a></strong>: a scikit-learn ensemble (RF, GBM, LogReg) on Suzuka results from 2018–2025.</li>
-        <li><strong><a href="https://github.com/keshav-talwar/chess-engine">Chess engine</a></strong>: an object-oriented Java engine with full piece movement and perft tests.</li>
-        <li><strong>Operating-systems algorithms in C</strong>: CPU scheduling, Banker's algorithm, page replacement, disk scheduling.</li>
-      </ul>
-    </div>
+    <h3 style="font-family:var(--serif);font-size:1.15rem;font-weight:600;margin:1.6rem 0 .6rem">Smaller things</h3>
+    <ul class="small-projects">
+      <li><strong>Chess engine</strong> in Java, object-oriented, with perft tests that check move generation against known position counts. <a class="btn" href="https://github.com/keshav-talwar/chess-engine"><svg class="ico"><use href="#i-gh"/></svg>Code</a></li>
+      <li><strong>F1 race-winner predictor</strong>: scikit-learn ensemble (RF, GBM, LogReg) on Suzuka results 2018–2025. <a class="btn" href="https://github.com/keshav-talwar/f1-race-predictor"><svg class="ico"><use href="#i-gh"/></svg>Code</a></li>
+      <li><strong>Real-time human detection</strong>: YOLOv8 + OpenCV on a webcam, tuned to run on a CPU.</li>
+      <li><strong>OS algorithms in C</strong>: CPU scheduling, Banker's algorithm, page replacement, disk scheduling.</li>
+    </ul>
   </section>
 
   <section id="experience">
     <h2>Experience &amp; Education</h2>
-    <div class="entry">
-      <div class="entry-title">Software Team Member, SR DTU (Robotics Society)</div>
-      <ul><li>Basic computer-vision work for the team's robotics prototypes (OpenCV preprocessing, pretrained detection models).</li></ul>
+    <div class="cv">
+      <div class="what">B.Tech, Computer Science and Engineering, Delhi Technological University</div>
+      <div class="when">2025–2029</div>
+      <div class="detail">CGPA 8.65/10 (after Semester 2). Coursework: Design &amp; Analysis of Algorithms, Operating Systems, Software Engineering, AI/ML Lab, Programming Fundamentals.</div>
     </div>
-    <div class="entry">
-      <div class="entry-title">Student Volunteer, HPC &amp; AI Workshop (SAU · DTU · C-DAC)</div>
-      <div class="entry-meta">Oct 2026 · South Asian University, New Delhi</div>
-      <ul><li>Volunteered at the two-day workshop “Empowering India through High Performance Computing and Artificial Intelligence: Theory, Practice and Innovation” (8–9 Oct 2026), organised by SAU, DTU and C-DAC Pune.</li></ul>
+    <div class="cv">
+      <div class="what">Student Volunteer, HPC &amp; AI Workshop (SAU, DTU and C-DAC)</div>
+      <div class="when">Oct 2026</div>
+      <div class="detail">Two-day workshop “Empowering India through High Performance Computing and Artificial Intelligence: Theory, Practice and Innovation” (8–9 Oct 2026), South Asian University, New Delhi.</div>
     </div>
-    <div class="entry">
-      <div class="entry-title">B.Tech, Computer Science and Engineering, Delhi Technological University</div>
-      <div class="entry-meta">2025–2029 · CGPA 8.65/10 (after Semester 2)</div>
-      <ul><li>Coursework: Design &amp; Analysis of Algorithms, Operating Systems, Software Engineering, AI/ML Lab, Programming Fundamentals.</li></ul>
+    <div class="cv">
+      <div class="what">Software Team Member, SR DTU (Robotics Society)</div>
+      <div class="when"></div>
+      <div class="detail">Basic computer-vision work for the team's robots (OpenCV preprocessing, pretrained detection models).</div>
     </div>
   </section>
 
@@ -421,16 +588,20 @@
       <dt>Languages</dt><dd>Python, C++, C, Java, Bash, LaTeX</dd>
       <dt>ML / LLMs</dt><dd>PyTorch, Hugging Face Transformers, Sentence-Transformers, vLLM, fine-tuning, RAG, LangChain, FAISS, Weaviate, ChromaDB, scikit-learn, OpenCV, YOLOv8</dd>
       <dt>AI safety</dt><dd>Jailbreak red-teaming, multi-turn attacks, in-context defenses, LLM-as-judge evaluation, Llama Guard</dd>
+      <dt>Security</dt><dd>GNSS spoofing and detection (gps-sdr-sim, gnss-sdr), jailbreak red-teaming, attack and defense evaluation in simulation</dd>
       <dt>Robotics</dt><dd>PX4, ROS 2, Gazebo, MAVLink, ORB-SLAM3, KISS-ICP, GNSS/SDR</dd>
       <dt>Tools</dt><dd>Git, Linux, FastAPI, Streamlit, SLURM</dd>
     </dl>
   </section>
 
-  <footer>Last updated: November 2026 · © 2026 Keshav Talwar</footer>
+  <footer>
+    <span>© 2026 Keshav Talwar</span>
+    <span>Last updated December 2026</span>
+  </footer>
 </main>
+</div>
 
 <script>
-  // dark-mode toggle (saved per browser)
   (function () {
     var btn = document.getElementById('themeToggle');
     function current() {
@@ -438,7 +609,8 @@
       if (t) return t;
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    function label() { btn.textContent = current() === 'dark' ? 'Light' : 'Dark'; }
+    var lbl = document.getElementById('themeLabel');
+    function label() { lbl.textContent = current() === 'dark' ? 'Light' : 'Dark'; }
     btn.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
@@ -447,20 +619,23 @@
     });
     label();
   })();
-
-  // news "show more"
   (function () {
     var list = document.getElementById('newsList'), btn = document.getElementById('newsMore');
     btn.addEventListener('click', function () {
       var open = list.classList.toggle('open');
-      btn.textContent = open ? 'Show less ↑' : 'Show more ↓';
+      btn.textContent = open ? 'Show fewer' : 'Show older news';
       btn.setAttribute('aria-expanded', open);
     });
   })();
-
-  // highlight the nav link for the section in view
+  (function () {  // open a collapsible when something links to it
+    function openTarget() {
+      var el = location.hash && document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') el.open = true;
+    }
+    window.addEventListener('hashchange', openTarget); openTarget();
+  })();
   (function () {
-    var links = document.querySelectorAll('.sidebar-nav a');
+    var links = document.querySelectorAll('.side-nav a');
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });

@@ -68,3 +68,9 @@
   `keshav-talwar` and moved folder `Keshav-cse.github.io` → `keshav-talwar.github.io`; updated links.
 - Result: renders correctly (desktop, dark, mobile). Repo creation was rate-limited for ~1 h; the retry job got through at 14:51 IST and the site went live (HTTP 200).
 - Learned: bulk repo creation triggers a long GitHub limit; GitHub user-site name must equal the username.
+
+### 2026-12-16: redesign (local, not pushed)
+- Did: rebuilt `index.html` with the frontend-design skill: sukratii-style fixed sidebar kept; content styled like an academic homepage (jonasgeiping.github.io / mstrohmeier.net in spirit). Newsreader (serif headings/titles) + IBM Plex Sans (body); ink-blue links, red = attack, green = defense.
+- Added: HTML/CSS flow diagrams captioned Figure 1-4 (warning pipeline, Crescendo guard, GNSS attack vs LiDAR defense, DTUnator RAG), paper-style results tables (Table 1 = README key result incl. configured tau row; Table 2 = GNSS runs), sentence-case link buttons with GitHub/lock/mail icons, thumbnails in `assets/thumbs/` (sweep plot, GNSS demo frame), research journey + demos + older news collapsed.
+- Removed template tells on purpose: ALL-CAPS labels, middle-dot meta strings, big-number stat cards, arrows in link text. Copy rewritten in plain first person; facts unchanged.
+- Checked: Playwright screenshots desktop / dark / 390px mobile; tag balance OK.
